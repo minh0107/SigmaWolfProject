@@ -17,56 +17,51 @@ import utils.DBContext;
 
 public class AddressDAO {
 
+    // Lay tat ca dia chi cua 1 user
     public List<Address> getAddressesByUserId(int userId) throws SQLException {
         List<Address> list = new ArrayList<>();
-        String sql = """
-            SELECT address_id, user_id, receiver_name, phone,
-                   province, district, ward, detail_address, is_default
-            FROM ADDRESS
-            WHERE user_id = ?
-            ORDER BY is_default DESC, address_id DESC
-        """;
+        String sql = "SELECT * FROM ADDRESS WHERE user_id = ? ORDER BY is_default DESC, address_id DESC";
         try (Connection conn = DBContext.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, userId);
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    list.add(mapRow(rs));
-                }
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                Address a = new Address();
+                a.setAddressId(rs.getInt("address_id"));
+                a.setUserId(rs.getInt("user_id"));
+                a.setReceiverName(rs.getNString("receiver_name"));
+                a.setPhone(rs.getString("phone"));
+                a.setProvince(rs.getNString("province"));
+                a.setDistrict(rs.getNString("district"));
+                a.setWard(rs.getNString("ward"));
+                a.setDetailAddress(rs.getNString("detail_address"));
+                a.setDefaultAddress(rs.getBoolean("is_default"));
+                list.add(a);
             }
         }
         return list;
     }
 
-    public Address getAddressByIdAndUser(Connection conn, int addressId, int userId) throws SQLException {
-        String sql = """
-            SELECT address_id, user_id, receiver_name, phone,
-                   province, district, ward, detail_address, is_default
-            FROM ADDRESS
-            WHERE address_id = ? AND user_id = ?
-        """;
+    // Lay 1 dia chi theo addressId va userId (dung khi dat hang)
+    public Address getAddressById(Connection conn, int addressId, int userId) throws SQLException {
+        String sql = "SELECT * FROM ADDRESS WHERE address_id = ? AND user_id = ?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, addressId);
             ps.setInt(2, userId);
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return mapRow(rs);
-                }
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                Address a = new Address();
+                a.setAddressId(rs.getInt("address_id"));
+                a.setUserId(rs.getInt("user_id"));
+                a.setReceiverName(rs.getNString("receiver_name"));
+                a.setPhone(rs.getString("phone"));
+                a.setProvince(rs.getNString("province"));
+                a.setDistrict(rs.getNString("district"));
+                a.setWard(rs.getNString("ward"));
+                a.setDetailAddress(rs.getNString("detail_address"));
+                a.setDefaultAddress(rs.getBoolean("is_default"));
+                return a;
             }
         }
         return null;
-    }
-
-    private Address mapRow(ResultSet rs) throws SQLException {
-        Address a = new Address();
-        a.setAddressId(rs.getInt("address_id"));
-        a.setUserId(rs.getInt("user_id"));
-        a.setReceiverName(rs.getNString("receiver_name"));
-        a.setPhone(rs.getString("phone"));
-        a.setProvince(rs.getNString("province"));
-        a.setDistrict(rs.getNString("district"));
-        a.setWard(rs.getNString("ward"));
-        a.setDetailAddress(rs.getNString("detail_address"));
-        a.setDefaultAddress(rs.getBoolean("is_default"));
-        return a;
     }
 }

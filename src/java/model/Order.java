@@ -5,7 +5,6 @@
  */
 package model;
 
-import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.List;
 
@@ -14,15 +13,15 @@ public class Order {
     private int orderId;
     private int userId;
     private int addressId;
-    private Integer voucherId;
+    private int voucherId; // 0 neu khong dung voucher
     private String receiverName;
     private String receiverPhone;
     private String shippingAddress;
     private String paymentStatus;
-    private BigDecimal shippingFee;
-    private BigDecimal discountAmount;
-    private BigDecimal totalAmount;
-    private BigDecimal finalAmount;
+    private double shippingFee;
+    private double discountAmount;
+    private double totalAmount;
+    private double finalAmount;
     private Timestamp orderDate;
     private String orderStatus;
     private Timestamp completedAt;
@@ -55,11 +54,11 @@ public class Order {
         this.addressId = addressId;
     }
 
-    public Integer getVoucherId() {
+    public int getVoucherId() {
         return voucherId;
     }
 
-    public void setVoucherId(Integer voucherId) {
+    public void setVoucherId(int voucherId) {
         this.voucherId = voucherId;
     }
 
@@ -95,35 +94,35 @@ public class Order {
         this.paymentStatus = paymentStatus;
     }
 
-    public BigDecimal getShippingFee() {
+    public double getShippingFee() {
         return shippingFee;
     }
 
-    public void setShippingFee(BigDecimal shippingFee) {
+    public void setShippingFee(double shippingFee) {
         this.shippingFee = shippingFee;
     }
 
-    public BigDecimal getDiscountAmount() {
+    public double getDiscountAmount() {
         return discountAmount;
     }
 
-    public void setDiscountAmount(BigDecimal discountAmount) {
+    public void setDiscountAmount(double discountAmount) {
         this.discountAmount = discountAmount;
     }
 
-    public BigDecimal getTotalAmount() {
+    public double getTotalAmount() {
         return totalAmount;
     }
 
-    public void setTotalAmount(BigDecimal totalAmount) {
+    public void setTotalAmount(double totalAmount) {
         this.totalAmount = totalAmount;
     }
 
-    public BigDecimal getFinalAmount() {
+    public double getFinalAmount() {
         return finalAmount;
     }
 
-    public void setFinalAmount(BigDecimal finalAmount) {
+    public void setFinalAmount(double finalAmount) {
         this.finalAmount = finalAmount;
     }
 

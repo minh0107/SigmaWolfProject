@@ -1,13 +1,11 @@
 /**
  * Date:2026/12/13
  * @author: nh.duyanh 
- * Description: Model representing an item 
- * in shopping cart
+ * Description: 
  */
 
 package model;
 
-import java.math.BigDecimal;
 import java.sql.Timestamp;
 
 public class CartItem {
@@ -20,7 +18,7 @@ public class CartItem {
     private String productName;
     private String color;
     private String storage;
-    private BigDecimal price;
+    private double price;
     private int stockQuantity;
     private String imageUrl;
     private boolean productStatus;
@@ -28,8 +26,8 @@ public class CartItem {
     public CartItem() {
     }
 
-    public BigDecimal getSubtotal() {
-        return (price == null) ? BigDecimal.ZERO : price.multiply(BigDecimal.valueOf(quantity));
+    public double getSubtotal() {
+        return price * quantity;
     }
 
     public int getCartId() {
@@ -96,11 +94,11 @@ public class CartItem {
         this.storage = storage;
     }
 
-    public BigDecimal getPrice() {
+    public double getPrice() {
         return price;
     }
 
-    public void setPrice(BigDecimal price) {
+    public void setPrice(double price) {
         this.price = price;
     }
 

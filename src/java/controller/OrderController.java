@@ -17,36 +17,29 @@ import java.sql.SQLException;
 import java.util.List;
 import model.Order;
 
-
 public class OrderController extends HttpServlet {
 
     private final OrderDAO orderDAO = new OrderDAO();
 
-    private Integer getUserId(HttpServletRequest req) {
-        HttpSession session = req.getSession(false);
-        if (session == null) {
-            return null;
-        }
-        Object val = session.getAttribute("userId");
-        return (val instanceof Integer) ? (Integer) val : null;
-    }
-
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        Integer userId = getUserId(req);
+        HttpSession session = req.getSession();
+        Integer userId = (Integer) session.getAttribute("userId");
+
         if (userId == null) {
             req.setAttribute("error", "Vui lòng đăng nhập để xem đơn hàng của bạn.");
             req.getRequestDispatcher("/orders.jsp").forward(req, resp);
             return;
         }
+
         String action = req.getParameter("action");
         try {
             if ("detail".equals(action)) {
                 int orderId = Integer.parseInt(req.getParameter("id"));
                 Order order = orderDAO.getOrderDetail(orderId, userId);
                 if (order == null) {
-                    req.getSession().setAttribute("flashError", "Không tìm thấy đơn hàng.");
+                    session.setAttribute("flashError", "Không tìm thấy đơn hàng.");
                     resp.sendRedirect(req.getContextPath() + "/orders");
                     return;
                 }
@@ -54,6 +47,7 @@ public class OrderController extends HttpServlet {
                 req.getRequestDispatcher("/order-detail.jsp").forward(req, resp);
                 return;
             }
+
             List<Order> orders = orderDAO.getOrdersByUserId(userId);
             req.setAttribute("orders", orders);
             req.getRequestDispatcher("/orders.jsp").forward(req, resp);
@@ -67,19 +61,22 @@ public class OrderController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        Integer userId = getUserId(req);
+        HttpSession session = req.getSession();
+        Integer userId = (Integer) session.getAttribute("userId");
         if (userId == null) {
             resp.sendRedirect(req.getContextPath() + "/orders");
             return;
         }
 
         if ("cancel".equals(req.getParameter("action"))) {
-            HttpSession session = req.getSession();
             try {
                 int orderId = Integer.parseInt(req.getParameter("orderId"));
                 String err = orderDAO.cancelOrderByUser(orderId, userId);
-                session.setAttribute(err != null ? "flashError" : "flashSuccess",
-                        err != null ? err : "Đã hủy đơn hàng #" + orderId + " và hoàn tồn kho.");
+                if (err != null) {
+                    session.setAttribute("flashError", err);
+                } else {
+                    session.setAttribute("flashSuccess", "Đã hủy đơn hàng #" + orderId + " và hoàn tồn kho.");
+                }
                 resp.sendRedirect(req.getContextPath() + "/orders?action=detail&id=" + orderId);
                 return;
             } catch (NumberFormatException e) {

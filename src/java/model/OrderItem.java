@@ -6,8 +6,6 @@
  */
 package model;
 
-import java.math.BigDecimal;
-
 public class OrderItem {
 
     private int orderItemId;
@@ -17,8 +15,8 @@ public class OrderItem {
     private String color;
     private String storage;
     private int quantity;
-    private BigDecimal unitPrice;
-    private BigDecimal subtotal;
+    private double unitPrice;
+    private double subtotal;
 
     public OrderItem() {
     }
@@ -79,19 +77,19 @@ public class OrderItem {
         this.quantity = quantity;
     }
 
-    public BigDecimal getUnitPrice() {
+    public double getUnitPrice() {
         return unitPrice;
     }
 
-    public void setUnitPrice(BigDecimal unitPrice) {
+    public void setUnitPrice(double unitPrice) {
         this.unitPrice = unitPrice;
     }
 
-    public BigDecimal getSubtotal() {
+    public double getSubtotal() {
         return subtotal;
     }
 
-    public void setSubtotal(BigDecimal subtotal) {
+    public void setSubtotal(double subtotal) {
         this.subtotal = subtotal;
     }
 }

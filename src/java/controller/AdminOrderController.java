@@ -17,17 +17,12 @@ import java.sql.SQLException;
 import java.util.List;
 import model.Order;
 
-
 public class AdminOrderController extends HttpServlet {
 
     private final OrderDAO orderDAO = new OrderDAO();
 
     private boolean isAdmin(HttpServletRequest req) {
-        HttpSession session = req.getSession(false);
-        if (session == null) {
-            return false;
-        }
-        Object role = session.getAttribute("role");
+        Object role = req.getSession().getAttribute("role");
         return role != null && "ADMIN".equalsIgnoreCase(role.toString());
     }
 
@@ -38,6 +33,7 @@ public class AdminOrderController extends HttpServlet {
             resp.sendError(HttpServletResponse.SC_FORBIDDEN, "Bạn không có quyền truy cập trang quản trị.");
             return;
         }
+
         String status = req.getParameter("status");
         if (status == null || status.isBlank()) {
             status = "ALL";
@@ -48,7 +44,7 @@ public class AdminOrderController extends HttpServlet {
             req.setAttribute("currentStatus", status.toUpperCase());
             req.getRequestDispatcher("/admin/orders.jsp").forward(req, resp);
         } catch (SQLException e) {
-            throw new ServletException("Lỗi tải danh sách đơn hàng (Admin)", e);
+            throw new ServletException("Lỗi tải danh sách đơn hàng", e);
         }
     }
 
@@ -59,21 +55,27 @@ public class AdminOrderController extends HttpServlet {
             resp.sendError(HttpServletResponse.SC_FORBIDDEN, "Bạn không có quyền thực hiện thao tác này.");
             return;
         }
-        String statusFilter = req.getParameter("filterStatus");
+
         HttpSession session = req.getSession();
+        String statusFilter = req.getParameter("filterStatus");
+
         if ("updateStatus".equals(req.getParameter("action"))) {
             try {
                 int orderId = Integer.parseInt(req.getParameter("orderId"));
                 String newStatus = req.getParameter("newStatus");
                 String err = orderDAO.updateOrderStatusByAdmin(orderId, newStatus);
-                session.setAttribute(err != null ? "flashError" : "flashSuccess",
-                        err != null ? err : "Đã cập nhật đơn #" + orderId + " sang trạng thái " + newStatus + ".");
+                if (err != null) {
+                    session.setAttribute("flashError", err);
+                } else {
+                    session.setAttribute("flashSuccess", "Đã cập nhật đơn #" + orderId + " sang " + newStatus + ".");
+                }
             } catch (NumberFormatException e) {
                 session.setAttribute("flashError", "Mã đơn hàng không hợp lệ.");
             } catch (SQLException e) {
-                throw new ServletException("Lỗi cập nhật trạng thái đơn hàng", e);
+                throw new ServletException("Lỗi cập nhật trạng thái", e);
             }
         }
+
         String redirect = req.getContextPath() + "/admin/orders";
         if (statusFilter != null && !statusFilter.isBlank()) {
             redirect += "?status=" + statusFilter;

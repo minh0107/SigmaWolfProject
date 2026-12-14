@@ -13,7 +13,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
-import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.List;
 import model.CartItem;
@@ -22,33 +21,27 @@ public class CartController extends HttpServlet {
 
     private final CartDAO cartDAO = new CartDAO();
 
-    private Integer getUserId(HttpServletRequest req) {
-        HttpSession session = req.getSession(false);
-        if (session == null) {
-            return null;
-        }
-        Object val = session.getAttribute("userId");
-        return (val instanceof Integer) ? (Integer) val : null;
-    }
-
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        Integer userId = getUserId(req);
+        HttpSession session = req.getSession();
+        Integer userId = (Integer) session.getAttribute("userId");
+
         if (userId == null) {
             req.setAttribute("error", "Vui lòng đăng nhập để xem giỏ hàng.");
             req.getRequestDispatcher("/cart.jsp").forward(req, resp);
             return;
         }
+
         try {
             List<CartItem> items = cartDAO.getCartByUserId(userId);
-            BigDecimal total = BigDecimal.ZERO;
+            double total = 0;
             int totalQty = 0;
             for (CartItem item : items) {
-                total = total.add(item.getSubtotal());
+                total += item.getSubtotal();
                 totalQty += item.getQuantity();
             }
-            req.getSession().setAttribute("cartCount", totalQty);
+            session.setAttribute("cartCount", totalQty);
             req.setAttribute("cartItems", items);
             req.setAttribute("cartTotal", total);
             req.getRequestDispatcher("/cart.jsp").forward(req, resp);
@@ -60,26 +53,33 @@ public class CartController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        Integer userId = getUserId(req);
+        HttpSession session = req.getSession();
+        Integer userId = (Integer) session.getAttribute("userId");
         if (userId == null) {
             resp.sendRedirect(req.getContextPath() + "/cart");
             return;
         }
+
         String action = req.getParameter("action");
-        HttpSession session = req.getSession();
         try {
             if ("add".equals(action)) {
                 int productId = Integer.parseInt(req.getParameter("productId"));
                 int quantity = Integer.parseInt(req.getParameter("quantity"));
                 String err = cartDAO.addToCart(userId, productId, quantity);
-                session.setAttribute(err != null ? "flashError" : "flashSuccess",
-                        err != null ? err : "Đã thêm sản phẩm vào giỏ hàng.");
+                if (err != null) {
+                    session.setAttribute("flashError", err);
+                } else {
+                    session.setAttribute("flashSuccess", "Đã thêm sản phẩm vào giỏ hàng.");
+                }
             } else if ("update".equals(action)) {
                 int cartId = Integer.parseInt(req.getParameter("cartId"));
                 int quantity = Integer.parseInt(req.getParameter("quantity"));
                 String err = cartDAO.updateQuantity(userId, cartId, quantity);
-                session.setAttribute(err != null ? "flashError" : "flashSuccess",
-                        err != null ? err : "Đã cập nhật số lượng.");
+                if (err != null) {
+                    session.setAttribute("flashError", err);
+                } else {
+                    session.setAttribute("flashSuccess", "Đã cập nhật số lượng.");
+                }
             } else if ("remove".equals(action)) {
                 int cartId = Integer.parseInt(req.getParameter("cartId"));
                 cartDAO.removeItem(userId, cartId);
@@ -91,6 +91,7 @@ public class CartController extends HttpServlet {
         } catch (SQLException e) {
             throw new ServletException("Lỗi cập nhật giỏ hàng", e);
         }
+
         resp.sendRedirect(req.getContextPath() + "/cart");
     }
 }

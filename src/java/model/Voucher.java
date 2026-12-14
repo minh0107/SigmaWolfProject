@@ -1,12 +1,10 @@
 /**
  * Date:2026/12/13
  * @author: nh.duyanh 
- * Description: Model representing a 
- * discount voucher
+ * Description: Model representing a discount voucher
  */
 package model;
 
-import java.math.BigDecimal;
 import java.sql.Timestamp;
 
 public class Voucher {
@@ -15,9 +13,9 @@ public class Voucher {
     private String code;
     private String description;
     private String discountType;
-    private BigDecimal discountValue;
-    private BigDecimal minOrderValue;
-    private BigDecimal maxDiscount;
+    private double discountValue;
+    private double minOrderValue;
+    private double maxDiscount;
     private int quantity;
     private Timestamp startDate;
     private Timestamp endDate;
@@ -58,27 +56,27 @@ public class Voucher {
         this.discountType = discountType;
     }
 
-    public BigDecimal getDiscountValue() {
+    public double getDiscountValue() {
         return discountValue;
     }
 
-    public void setDiscountValue(BigDecimal discountValue) {
+    public void setDiscountValue(double discountValue) {
         this.discountValue = discountValue;
     }
 
-    public BigDecimal getMinOrderValue() {
+    public double getMinOrderValue() {
         return minOrderValue;
     }
 
-    public void setMinOrderValue(BigDecimal minOrderValue) {
+    public void setMinOrderValue(double minOrderValue) {
         this.minOrderValue = minOrderValue;
     }
 
-    public BigDecimal getMaxDiscount() {
+    public double getMaxDiscount() {
         return maxDiscount;
     }
 
-    public void setMaxDiscount(BigDecimal maxDiscount) {
+    public void setMaxDiscount(double maxDiscount) {
         this.maxDiscount = maxDiscount;
     }
 
