@@ -5,6 +5,7 @@
 --%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
     <head>
@@ -13,6 +14,18 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="${pageContext.request.contextPath}/css/login.css">
+        <style>
+            .alert-error {
+                margin: 0 0 16px;
+                padding: 10px 14px;
+                border-radius: 8px;
+                background: #fdecea;
+                color: #b3261e;
+                border: 1px solid #f5c2be;
+                font-size: 14px;
+            }
+            .icon.eye { cursor: pointer; }
+        </style>
     </head>
     <body>
         <!-- Bộ icon dùng chung -->
@@ -30,7 +43,7 @@
         <!-- CỘT TRÁI: GIỚI THIỆU -->
         <section class="intro">
             <div class="brand">
-                <img src="images/logo.png" alt="">
+                <img src="${pageContext.request.contextPath}/assets/logo.png" alt="">
                 <span>SigmaWolf</span>
             </div>
             <p class="brand-sub">SMARTPHONE STORE</p>
@@ -67,32 +80,55 @@
             <h2>Đăng nhập vào SigmaWolf</h2>
             <p class="card-sub">Quản lý đơn hàng, theo dõi mua sắm và nhận ưu đãi riêng.</p>
 
-            <form action="login" method="POST">
-                <label for="account">Email hoặc số điện thoại <em>*</em></label>
+            <c:if test="${not empty error}">
+                <div class="alert-error" role="alert"><c:out value="${error}"/></div>
+            </c:if>
+
+            <form action="${pageContext.request.contextPath}/login" method="POST">
+                <label for="account">Tên tài khoản <em>*</em></label>
                 <div class="field">
                     <svg class="icon"><use href="#i-mail"/></svg>
-                    <input type="text" id="account" name="account" placeholder="Nhập tên người dùng" autocomplete="username" required>
+                    <input type="text" id="account" name="account" value="<c:out value='${account}'/>"
+                           placeholder="Nhập tên tài khoản" autocomplete="username" maxlength="255" required autofocus>
                 </div>
 
                 <label for="password">Mật khẩu <em>*</em></label>
                 <div class="field">
                     <svg class="icon"><use href="#i-lock"/></svg>
-                    <input type="password" id="password" name="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required>
-                    <svg class="icon eye" aria-hidden="true"><use href="#i-eye-off"/></svg>
+                    <input type="password" id="password" name="password" placeholder="Nhập mật khẩu"
+                           autocomplete="current-password" maxlength="128" required>
+                    <svg class="icon eye" id="togglePassword" role="button" tabindex="0"
+                         aria-label="Hiện/ẩn mật khẩu"><use href="#i-eye-off"/></svg>
                 </div>
 
                 <div class="options">
                     <label class="remember"><input type="checkbox" name="remember" checked> Ghi nhớ đăng nhập</label>
-                    <a href="#">Quên mật khẩu?</a>
+<!--                    <a href="#">Quên mật khẩu?</a>-->
                 </div>
 
                 <button type="submit" class="btn-primary">Đăng nhập</button>
             </form>
 
-            <p class="signup">Chưa có tài khoản? <a href="#">Đăng ký ngay</a></p>
+                    <p class="signup">Chưa có tài khoản? <a href="${pageContext.request.contextPath}/register">Đăng ký ngay</a></p>
         </section>
 
     </main>
 
+    <script>
+        (function () {
+            var input = document.getElementById('password');
+            var eye = document.getElementById('togglePassword');
+            function toggle() {
+                input.type = input.type === 'password' ? 'text' : 'password';
+            }
+            eye.addEventListener('click', toggle);
+            eye.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggle();
+                }
+            });
+        })();
+    </script>
 </body>
 </html>
