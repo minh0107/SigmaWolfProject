@@ -35,7 +35,7 @@ public class AuthFilter implements Filter{
     private ServletContext ctx;
 
     private final List<String> publicPaths = Arrays.asList(
-            "/login","/", "/logout", "/css/", "/js/", "/images/", "/favicon.ico");
+            "/login","/register","/home", "/logout", "/css/", "/js/", "/assets/", "/favicon.ico");
 
     
     private final Map<String, Set<String>> roleRules = new LinkedHashMap<String, Set<String>>();
@@ -44,7 +44,7 @@ public class AuthFilter implements Filter{
     public void init(FilterConfig cfg) {
         ctx = cfg.getServletContext();
         roleRules.put("/admin/",   roles("ADMIN"));
-        roleRules.put("/user/", roles("ADMIN", "USER"));
+        roleRules.put("/user/", roles("ADMIN", "CUSTOMER"));
     }
 
     @Override
@@ -92,7 +92,8 @@ public class AuthFilter implements Filter{
 
     private boolean isPublic(String path) {
         for (String p : publicPaths) {
-            if (p.endsWith("/") ? path.startsWith(p) : path.equals(p)) return true;
+            if (p.equals("/") ? path.equals("/")
+                    : p.endsWith("/") ? path.startsWith(p) : path.equals(p)) return true;
         }
         return false;
     }

@@ -16,6 +16,7 @@ public class User {
     private String fullName;
     private String email;
     private String phone;
+    private String password;
     private boolean status;
     private String role;
     private LocalDateTime created_at;
@@ -23,15 +24,26 @@ public class User {
     public User() {
     }
 
-    public User(int userId, String fullName, String email, String phone, boolean status, String role, LocalDateTime created_at) {
+    public User(int userId, String fullName, String email, String phone, String password, boolean status, String role, LocalDateTime created_at) {
         this.userId = userId;
         this.fullName = fullName;
         this.email = email;
         this.phone = phone;
+        this.password = password;
         this.status = status;
         this.role = role;
         this.created_at = created_at;
     }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    
 
     public int getUserId() {
         return userId;

@@ -182,8 +182,7 @@ public class BuyNowController extends HttpServlet {
                 + "/buy-now/checkout"
             );
 
-        } catch (NumberFormatException |
-                 IllegalArgumentException e) {
+        } catch (IllegalArgumentException e) {
 
             session.setAttribute(
                 "flashError",
