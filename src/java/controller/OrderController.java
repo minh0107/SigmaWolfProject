@@ -7,6 +7,7 @@
 package controller;
 
 import dao.OrderDAO;
+import dao.ReviewDAO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -20,6 +21,7 @@ import model.Order;
 public class OrderController extends HttpServlet {
 
     private final OrderDAO orderDAO = new OrderDAO();
+    private final ReviewDAO reviewDAO = new ReviewDAO();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
@@ -44,6 +46,12 @@ public class OrderController extends HttpServlet {
                     return;
                 }
                 req.setAttribute("order", order);
+                if ("COMPLETED".equals(order.getOrderStatus())) {
+                    try {
+                        req.setAttribute("reviewedMap", reviewDAO.getReviewedProductMapByUser(userId));
+                    } catch (SQLException ignored) {
+                    }
+                }
                 req.getRequestDispatcher("/order-detail.jsp").forward(req, resp);
                 return;
             }

@@ -5,24 +5,28 @@
          xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd">
 
     <!-- ================= HOME ================= -->
+
     <servlet>
         <servlet-name>HomeController</servlet-name>
         <servlet-class>controller.HomeController</servlet-class>
     </servlet>
 
     <!-- ================= BRAND ================= -->
+
     <servlet>
         <servlet-name>BrandController</servlet-name>
         <servlet-class>controller.BrandController</servlet-class>
     </servlet>
 
     <!-- ================= CATEGORY ================= -->
+
     <servlet>
         <servlet-name>CategoryController</servlet-name>
         <servlet-class>controller.CategoryController</servlet-class>
     </servlet>
 
     <!-- ================= PRODUCT ================= -->
+
     <servlet>
         <servlet-name>ProductController</servlet-name>
         <servlet-class>controller.ProductController</servlet-class>
@@ -58,11 +62,19 @@
         <servlet-class>controller.BuyNowController</servlet-class>
     </servlet>
 
-    <!-- ================= USER / ORDER ================= -->
+    <!-- ================= USER ================= -->
+
     <servlet>
         <servlet-name>LoginController</servlet-name>
         <servlet-class>controller.LoginController</servlet-class>
     </servlet>
+
+    <servlet>
+        <servlet-name>RegisterController</servlet-name>
+        <servlet-class>controller.RegisterController</servlet-class>
+    </servlet>
+
+    <!-- ================= ORDER ================= -->
 
     <servlet>
         <servlet-name>CartController</servlet-name>
@@ -83,14 +95,40 @@
         <servlet-name>AdminOrderController</servlet-name>
         <servlet-class>controller.AdminOrderController</servlet-class>
     </servlet>
-    <servlet>
-        <servlet-name>RegisterController</servlet-name>
-        <servlet-class>controller.RegisterController</servlet-class>
-    </servlet>
-    
 
+    <!-- ================= VOUCHER ================= -->
+
+    <servlet>
+        <servlet-name>AdminVoucherController</servlet-name>
+        <servlet-class>controller.AdminVoucherController</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>VoucherController</servlet-name>
+        <servlet-class>controller.VoucherController</servlet-class>
+    </servlet>
+
+    <!-- ================= REVIEW ================= -->
+
+    <servlet>
+        <servlet-name>AdminReviewController</servlet-name>
+        <servlet-class>controller.AdminReviewController</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>ReviewController</servlet-name>
+        <servlet-class>controller.ReviewController</servlet-class>
+    </servlet>
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <servlet>
+        <servlet-name>AdminDashboardController</servlet-name>
+        <servlet-class>controller.AdminDashboardController</servlet-class>
+    </servlet>
 
     <!-- ================= FILTERS ================= -->
+
     <filter>
         <filter-name>exceptionHandlingFilter</filter-name>
         <filter-class>filter.ExceptionHandlingFilter</filter-class>
@@ -108,8 +146,8 @@
 
     
 
-
     <!-- ================= FILTER MAPPING ================= -->
+
     <filter-mapping>
         <filter-name>exceptionHandlingFilter</filter-name>
         <url-pattern>/*</url-pattern>
@@ -127,8 +165,8 @@
 
     
 
-
     <!-- ================= SERVLET MAPPING ================= -->
+
     <servlet-mapping>
         <servlet-name>HomeController</servlet-name>
         <url-pattern>/home</url-pattern>
@@ -183,13 +221,61 @@
         <servlet-name>LoginController</servlet-name>
         <url-pattern>/login</url-pattern>
     </servlet-mapping>
+
     <servlet-mapping>
         <servlet-name>RegisterController</servlet-name>
         <url-pattern>/register</url-pattern>
     </servlet-mapping>
 
+    <servlet-mapping>
+        <servlet-name>CartController</servlet-name>
+        <url-pattern>/cart</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>CheckoutController</servlet-name>
+        <url-pattern>/checkout</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>OrderController</servlet-name>
+        <url-pattern>/orders</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>AdminOrderController</servlet-name>
+        <url-pattern>/admin/orders</url-pattern>
+    </servlet-mapping>
+
+    <!-- ================= NHANBT ================= -->
+
+    <servlet-mapping>
+        <servlet-name>AdminVoucherController</servlet-name>
+        <url-pattern>/admin/vouchers</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>AdminReviewController</servlet-name>
+        <url-pattern>/admin/reviews</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>AdminDashboardController</servlet-name>
+        <url-pattern>/admin/dashboard</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>ReviewController</servlet-name>
+        <url-pattern>/reviews</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>VoucherController</servlet-name>
+        <url-pattern>/vouchers</url-pattern>
+    </servlet-mapping>
 
     <!-- ================= SESSION ================= -->
+
     <session-config>
         <session-timeout>30</session-timeout>
 
@@ -201,8 +287,8 @@
         <tracking-mode>COOKIE</tracking-mode>
     </session-config>
 
-
     <!-- ================= WELCOME PAGE ================= -->
+
     <welcome-file-list>
         <welcome-file>home</welcome-file>
     </welcome-file-list>

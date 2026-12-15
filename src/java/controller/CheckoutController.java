@@ -100,6 +100,7 @@ public class CheckoutController extends HttpServlet {
             }
 
             List<Address> addresses = addressDAO.getAddressesByUserId(userId);
+            List<Voucher> availableVouchers = voucherDAO.getAvailableVouchersForUser(userId);
             double totalAmount = 0;
             for (CartItem item : items) {
                 totalAmount += item.getSubtotal();
@@ -123,6 +124,7 @@ public class CheckoutController extends HttpServlet {
 
             req.setAttribute("cartItems", items);
             req.setAttribute("addresses", addresses);
+            req.setAttribute("availableVouchers", availableVouchers);
             req.setAttribute("voucherCode", voucherCode == null ? "" : voucherCode.trim().toUpperCase());
             req.setAttribute("totalAmount", totalAmount);
             req.setAttribute("shippingFee", shippingFee);

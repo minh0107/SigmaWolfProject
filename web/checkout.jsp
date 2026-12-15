@@ -78,6 +78,31 @@
                     </form>
                     <c:if test="${not empty voucherError}"><div class="alert alert--error">${voucherError}</div></c:if>
                     <c:if test="${not empty voucherSuccess}"><div class="alert alert--success">${voucherSuccess}</div></c:if>
+                    <c:if test="${not empty availableVouchers}">
+                        <div class="voucher-chip-list">
+                            <div style="font-size:12px;font-weight:600;color:var(--muted)">Voucher khả dụng cho bạn:</div>
+                            <c:forEach var="av" items="${availableVouchers}">
+                                <div class="voucher-chip">
+                                    <div>
+                                        <b><c:out value="${av.code}"/></b>
+                                        <span style="color:var(--muted)">
+                                            —
+                                            <c:choose>
+                                                <c:when test="${av.discountType == 'PERCENT'}">Giảm <fmt:formatNumber value="${av.discountValue}" maxFractionDigits="0"/>%</c:when>
+                                                <c:otherwise>Giảm <fmt:formatNumber value="${av.discountValue}" type="number" groupingUsed="true"/>đ</c:otherwise>
+                                            </c:choose>
+                                            (Đơn từ <fmt:formatNumber value="${av.minOrderValue}" type="number" groupingUsed="true"/>đ)
+                                        </span>
+                                    </div>
+                                    <form action="${pageContext.request.contextPath}/checkout" method="post">
+                                        <input type="hidden" name="action" value="applyVoucher">
+                                        <input type="hidden" name="voucherCode" value="<c:out value='${av.code}'/>">
+                                        <button type="submit" class="btn btn--primary btn--sm">Chọn</button>
+                                    </form>
+                                </div>
+                            </c:forEach>
+                        </div>
+                    </c:if>
                         <hr style="border:0;border-top:1px solid var(--border);margin:14px 0">
                         <div class="summary-row"><span>Tạm tính:</span><span><fmt:formatNumber value="${totalAmount}" type="number" groupingUsed="true"/>đ</span></div>
                     <div class="summary-row"><span>Phí vận chuyển:</span><span><fmt:formatNumber value="${shippingFee}" type="number" groupingUsed="true"/>đ</span></div>
