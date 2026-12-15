@@ -50,7 +50,16 @@
                 </div>
 
                 <table class="data-table">
-                    <thead><tr><th>Sản phẩm</th><th>Phân loại</th><th>Đơn giá</th><th>SL</th><th>Thành tiền</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>Sản phẩm</th>
+                            <th>Phân loại</th>
+                            <th>Đơn giá</th>
+                            <th>SL</th>
+                            <th>Thành tiền</th>
+                            <c:if test="${order.orderStatus == 'COMPLETED'}"><th>Đánh giá</th></c:if>
+                        </tr>
+                    </thead>
                     <tbody>
                         <c:forEach var="item" items="${order.items}">
                             <tr>
@@ -59,6 +68,22 @@
                                 <td><fmt:formatNumber value="${item.unitPrice}" type="number" groupingUsed="true"/>đ</td>
                                 <td>${item.quantity}</td>
                                 <td><fmt:formatNumber value="${item.subtotal}" type="number" groupingUsed="true"/>đ</td>
+                                <c:if test="${order.orderStatus == 'COMPLETED'}">
+                                    <td>
+                                        <c:set var="rev" value="${reviewedMap[item.productId]}"/>
+                                        <c:choose>
+                                            <c:when test="${not empty rev}">
+                                                <span class="star-text">${rev.rating} ★</span>
+                                                <a class="link" style="margin-left:6px"
+                                                   href="${pageContext.request.contextPath}/reviews?productId=${item.productId}">Xem / Sửa</a>
+                                            </c:when>
+                                            <c:otherwise>
+                                                <a class="btn btn--primary btn--sm"
+                                                   href="${pageContext.request.contextPath}/reviews?productId=${item.productId}">Đánh giá SP</a>
+                                            </c:otherwise>
+                                        </c:choose>
+                                    </td>
+                                </c:if>
                             </tr>
                         </c:forEach>
                     </tbody>

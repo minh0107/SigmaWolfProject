@@ -20,6 +20,9 @@
         <%@ include file="../includes/header.jsp" %>
 
         <main class="container main">
+            <jsp:include page="../includes/admin-nav.jsp">
+                <jsp:param name="activeTab" value="orders"/>
+            </jsp:include>
             <section class="page-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px">
                     <h1 class="page-title" style="margin:0">Quản lý đơn hàng (Admin)</h1>
