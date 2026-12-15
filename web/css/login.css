@@ -1,0 +1,247 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : Dec 15, 2026, 6:34:23 AM
+    Author     : Vu Duc Hai
+*/
+
+:root {
+  --navy: #0b2145;
+  --blue: #0784d3;
+  --blue-light: #0a9bdc;
+  --gray: #5b6778;
+  --border: #d3dbe6;
+  --gradient: linear-gradient(90deg, var(--blue-light), #0878cc);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  color: var(--navy);
+  background:
+    radial-gradient(circle at 36% 58%, #c4e7fd 0, transparent 32%),
+    radial-gradient(circle at 38% 0, #c9e8fd 0, transparent 25%),
+    linear-gradient(to bottom, transparent 65%, rgba(190, 228, 255, .6)),
+    #e9f4fd;
+}
+
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Bố cục ---------- */
+.page {
+  width: 100%;
+  max-width: 1145px;
+  min-height: 720px;
+  display: grid;
+  grid-template-columns: 530px 535px;
+  justify-content: space-between;
+  padding-right: 80px;
+}
+
+/* ---------- Cột trái ---------- */
+.intro { position: relative; padding: 42px 0 0 65px; }
+
+.brand { display: flex; align-items: center; gap: 4px; }
+.brand img { width: 76px; }
+.brand span { font-size: 36px; font-weight: 800; letter-spacing: -1px; }
+
+.brand-sub {
+  margin-top: 4px;
+  font-size: 13px;
+  letter-spacing: 4.6px;
+  color: var(--gray);
+}
+
+.brand-line {
+  width: 48px;
+  height: 5px;
+  margin-top: 16px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--blue), #6fd0f5);
+}
+
+.intro h1 { margin-top: 18px; font-size: 36px; line-height: 1.15; letter-spacing: -.8px; }
+.intro h1 span { color: var(--blue-light); }
+
+.intro-text { margin-top: 14px; font-size: 15.5px; line-height: 1.4; color: var(--gray); }
+
+.features { position: relative; z-index: 1; margin-top: 22px; list-style: none; }
+.features li { display: flex; align-items: center; gap: 16px; margin-bottom: 15px; }
+
+.feature-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #cde8fc;
+  color: var(--blue);
+}
+.feature-icon .icon { width: 24px; height: 24px; }
+
+.features strong { display: block; font-size: 14px; }
+.features small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--gray); }
+
+.phone {
+  position: absolute;
+  left: 10px;
+  bottom: 0;
+  width: 512px;
+  pointer-events: none;
+}
+
+/* ---------- Thẻ đăng nhập ---------- */
+.card {
+  align-self: start;
+  margin-top: 56px;
+  padding: 40px 37px 28px;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(30, 90, 150, .13);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 51% 49%;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #f4f8fd;
+}
+.tab {
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.tab:hover { text-decoration: none; }
+.tab.active { margin: -1px; background: var(--gradient); color: #fff; }
+
+.card h2 { margin-top: 27px; font-size: 23px; letter-spacing: -.4px; }
+.card-sub { margin-top: 6px; font-size: 14px; color: var(--gray); }
+
+form > label { display: block; margin: 18px 0 8px; font-size: 13.5px; font-weight: 500; }
+label em { color: #e5232e; font-style: normal; }
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 39px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--gray);
+}
+.field:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(7, 132, 211, .15);
+}
+.field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  font-size: 14px;
+  color: var(--navy);
+  background: transparent;
+}
+.field input::placeholder { color: #7b8595; }
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 13px;
+}
+.remember { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.remember input { width: 18px; height: 18px; accent-color: var(--blue); }
+
+button { font-family: inherit; cursor: pointer; color: var(--navy); }
+
+.btn-primary {
+  width: 100%;
+  height: 44px;
+  margin-top: 19px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--gradient);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 20px 0 14px;
+  font-size: 12.5px;
+  color: var(--gray);
+}
+.divider::before,
+.divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+.socials { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.socials button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.socials button:hover { background: #f4f8fd; }
+.socials img { width: 21px; height: 21px; }
+
+.signup { margin-top: 22px; text-align: center; font-size: 14px; color: var(--gray); }
+.signup a { font-weight: 700; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .page {
+    grid-template-columns: minmax(0, 535px);
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  .intro { padding: 0 0 24px; text-align: center; }
+  .brand { justify-content: center; }
+  .brand-line { margin-inline: auto; }
+  .intro h1, .intro-text, .features, .phone { display: none; }
+  .card { margin-top: 0; }
+}
+
+@media (max-width: 480px) {
+  .card { padding: 24px 18px; }
+  .card h2 { font-size: 20px; }
+}
