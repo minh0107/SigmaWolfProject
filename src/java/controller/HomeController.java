@@ -5,6 +5,12 @@
 
 package controller;
 
+import dal.ImageDAO;
+import dal.ProductDAO;
+import model.Image;
+import dal.BrandDAO;
+import model.Brand;
+
 import java.io.IOException;
 import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
@@ -12,12 +18,29 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+import java.sql.SQLException;
+import java.util.List;
+import model.Product;
+
 /**
- *
- * @author Vu Duc Hai
+ * Date: 12/12/2026
+ * Author: MinhTQ
+ * Description: Trang chu
  */
+
 public class HomeController extends HttpServlet {
-   
+   private ImageDAO imageDAO;
+   private BrandDAO brandDAO;
+   private ProductDAO productDAO;
+
+    @Override
+    public void init() {
+
+        imageDAO = new ImageDAO();
+        productDAO = new ProductDAO();
+        brandDAO = new BrandDAO();
+    }
+    
     /** 
      * Processes requests for both HTTP <code>GET</code> and <code>POST</code> methods.
      * @param request servlet request
@@ -53,7 +76,58 @@ public class HomeController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
     throws ServletException, IOException {
-        request.getRequestDispatcher("/index.jsp").forward(request, response);
+    //    request.getRequestDispatcher("/index.jsp").forward(request, response);
+     try {
+
+        // 1. Lay banner dang hoat dong
+        List<Image> banners =
+                imageDAO.getActiveBanners();
+
+        // 2. Lay san pham noi bat
+        List<Product> featuredProducts =
+                productDAO.getFeaturedProducts(6);
+
+        // 3. Lay san pham moi nhat
+        List<Product> newestProducts =
+                productDAO.getNewestProducts(6);
+
+        // 4. Lay danh sach thuong hieu
+        List<Brand> brands =
+                brandDAO.getAllBrands();
+
+        // Chi hien thi thuong hieu dang hoat dong
+        brands.removeIf(brand -> !brand.isStatus());
+
+        // 5. Truyen du lieu sang index.jsp
+        request.setAttribute("banners", banners);
+
+        request.setAttribute(
+            "featuredProducts",
+            featuredProducts
+        );
+
+        request.setAttribute(
+            "newestProducts",
+            newestProducts
+        );
+
+        request.setAttribute(
+            "brands",
+            brands
+        );
+
+        // 6. Hien thi trang chu
+        request.getRequestDispatcher(
+            "/index.jsp"
+        ).forward(request, response);
+
+    } catch (SQLException e) {
+
+        throw new ServletException(
+            "Khong the tai du lieu trang chu SigmaWolf.",
+            e
+        );
+    }
     } 
  
     /** 
@@ -66,7 +140,8 @@ public class HomeController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
     throws ServletException, IOException {
-        processRequest(request, response);
+    //    processRequest(request, response);
+    doGet(request, response);
     }
 
     /** 
@@ -75,7 +150,7 @@ public class HomeController extends HttpServlet {
      */
     @Override
     public String getServletInfo() {
-        return "Short description";
+        return "SigmaWolf Home Controller";
     }// </editor-fold>
 
 }
