@@ -831,3 +831,291 @@ description: css for Cart / Checkout / Orders
         grid-template-columns: 1fr;
     }
 }
+
+/* ===== Part 4: Admin Nav, Dashboard, Voucher & Review ===== */
+.admin-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+.admin-nav a {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: var(--radius-btn);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--dark);
+    transition: background .15s, color .15s, border-color .15s;
+}
+.admin-nav a:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+.admin-nav a.is-active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--gap);
+}
+.kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 16px;
+}
+.kpi-card__label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+.kpi-card__value {
+    margin: 6px 0 4px;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--dark);
+}
+.kpi-card__value--primary {
+    color: var(--primary);
+}
+.kpi-card__value--danger {
+    color: var(--danger);
+}
+.kpi-card__sub {
+    color: var(--muted);
+    font-size: 12px;
+}
+.status-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+.status-tile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-btn);
+    background: #f8fafc;
+    font-size: 13px;
+    font-weight: 600;
+}
+.status-tile:hover {
+    border-color: var(--primary);
+}
+.chart-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 220px;
+    padding: 20px 12px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-btn);
+    background: #fafcff;
+    overflow-x: auto;
+}
+.chart-col {
+    flex: 1;
+    min-width: 48px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+}
+.chart-col__val {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+.chart-col__bar-box {
+    width: 100%;
+    max-width: 38px;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+}
+.chart-col__bar {
+    width: 100%;
+    min-height: 4px;
+    border-radius: 6px 6px 0 0;
+    background: linear-gradient(180deg, #19b4f0, #087FBD);
+    transition: filter .15s;
+}
+.chart-col:hover .chart-col__bar,
+.chart-col.is-selected .chart-col__bar {
+    background: linear-gradient(180deg, #f59e0b, #d97706);
+}
+.chart-col__lbl {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--dark);
+}
+.dashboard-split {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.form-field--full {
+    grid-column: 1 / -1;
+}
+.form-field label {
+    font-size: 13px;
+    font-weight: 600;
+}
+.form-control {
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-btn);
+    background: var(--surface);
+    font-size: 14px;
+}
+textarea.form-control {
+    height: auto;
+    min-height: 84px;
+    padding: 8px 10px;
+    resize: vertical;
+}
+.voucher-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap);
+}
+.voucher-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border: 1px dashed var(--primary);
+    border-radius: var(--radius-card);
+    background: #f5fbff;
+}
+.voucher-card__code {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: .04em;
+    font-size: 14px;
+}
+.voucher-chip-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+.voucher-chip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px dashed var(--primary);
+    border-radius: var(--radius-btn);
+    background: #f5fbff;
+    font-size: 12px;
+}
+.star-text {
+    color: var(--star);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.star-picker {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    gap: 4px;
+}
+.star-picker input {
+    display: none;
+}
+.star-picker label {
+    font-size: 24px;
+    color: #cbd5e1;
+    cursor: pointer;
+    line-height: 1;
+}
+.star-picker input:checked ~ label,
+.star-picker label:hover,
+.star-picker label:hover ~ label {
+    color: var(--star);
+}
+.review-list {
+    display: grid;
+    gap: 12px;
+}
+.review-item {
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-btn);
+    background: #fafcff;
+}
+.review-item__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+.rating-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+.rating-bar-track {
+    flex: 1;
+    height: 8px;
+    border-radius: 99px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+.rating-bar-fill {
+    height: 100%;
+    background: var(--star);
+}
+@media (max-width: 1000px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .dashboard-split,
+    .voucher-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .status-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 600px) {
+    .kpi-grid,
+    .status-strip {
+        grid-template-columns: 1fr;
+    }
+}

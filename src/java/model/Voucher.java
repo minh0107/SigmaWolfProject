@@ -20,6 +20,7 @@ public class Voucher {
     private Timestamp startDate;
     private Timestamp endDate;
     private boolean status;
+    private int usedCount;
 
     public Voucher() {
     }
@@ -110,5 +111,13 @@ public class Voucher {
 
     public void setStatus(boolean status) {
         this.status = status;
+    }
+
+    public int getUsedCount() {
+        return usedCount;
+    }
+
+    public void setUsedCount(int usedCount) {
+        this.usedCount = usedCount;
     }
 }
