@@ -4,17 +4,17 @@
 
 <!doctype html>
 <html lang="vi">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SigmaWolf - &#272;i&#7879;n tho&#7841;i ch&#237;nh h&#227;ng</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
-</head>
-<body>
-  <%@ include file="includes/icons.jsp" %>
-  <%@ include file="includes/header.jsp" %>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>SigmaWolf - &#272;i&#7879;n tho&#7841;i ch&#237;nh h&#227;ng</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+    </head>
+    <body>
+        <%@ include file="includes/icons.jsp" %>
+        <%@ include file="includes/header.jsp" %>
 
   <main class="container main">
         <section class="hero" aria-label="Banner">

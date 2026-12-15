@@ -2,36 +2,6 @@
 <project-private xmlns="http://www.netbeans.org/ns/project-private/1">
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
-        <group>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/src/java/controller/HomeController.java</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/web/css/style.css</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/src/java/controller/CategoryController.java</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/src/java/controller/ProductImageController.java</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/web/products/product-detail.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/src/java/utils/SpecificationParser.java</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/web/admin/product-list.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/web/includes/footer.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/src/java/model/SpecificationRow.java</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/src/java/dal/TestProductDAO.java</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/src/java/dal/ImageDAO.java</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/src/java/model/Image.java</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/web/WEB-INF/web.xml</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/src/java/model/Product.java</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/src/java/dal/TestProductDetailDAO.java</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/web/includes/icons.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/src/java/controller/BuyNowController.java</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/web/admin/banner-list.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/web/index.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/web/admin/product-form.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/src/java/controller/ProductListController.java</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/src/java/model/SpecificationGroup.java</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/src/java/controller/ProductVariantController.java</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/src/java/dal/ProductDAO.java</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/src/java/controller/ProductDetailController.java</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/web/products/product-list.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/web/includes/header.jsp</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/src/java/controller/ProductController.java</file>
-            <file>file:/C:/Users/Admin/Documents/FPTU/Fall26/PRJ301_MinhTQ/Project/SigmaWolfProject/src/java/controller/BrandController.java</file>
-        </group>
+        <group/>
     </open-files>
 </project-private>
