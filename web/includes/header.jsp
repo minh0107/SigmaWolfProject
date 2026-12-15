@@ -6,7 +6,7 @@
       <li><svg class="icon"><use href="#i-shield"/></svg>B&#7843;o h&#224;nh ch&#237;nh h&#227;ng 12 th&#225;ng</li>
       <li><svg class="icon"><use href="#i-headset"/></svg>H&#7895; tr&#7907; 24/7: 1800 1234</li>
     </ul>
-    <div class="topbar__auth"><a href="#">&#272;&#259;ng nh&#7853;p</a><span>|</span><a href="#">&#272;&#259;ng k&#253;</a></div>
+      <div class="topbar__auth"><a href="${pageContext.request.contextPath}/login">Đăng nhập</a><span>|</span><a href="#">&#272;&#259;ng k&#253;</a></div>
   </div>
 </div>
 

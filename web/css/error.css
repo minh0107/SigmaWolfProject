@@ -1,0 +1,22 @@
+/* Trang loi (error.jsp). Dung chung bien mau/co chu o :root trong style.css */
+.error-page { display: grid; place-items: center; padding-block: 48px; min-height: 480px; }
+.error-card { width: min(640px, 100%); padding: 40px 32px; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); }
+.error-code { font-size: 96px; font-weight: 800; line-height: 1; letter-spacing: -.04em; color: var(--primary);
+  background: linear-gradient(90deg, #19b4f0, var(--primary) 55%, var(--dark)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.error-card h1 { margin-top: 12px; font-size: 28px; line-height: 1.25; }
+.error-card p { margin-top: 8px; color: var(--muted); font-size: 16px; }
+.error-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
+.error-actions .btn { min-height: var(--input-h); padding-inline: 20px; }
+.btn--outline { background: var(--surface); color: var(--primary); border: 1px solid var(--primary); }
+.btn--outline:hover { background: var(--bg); }
+.btn--outline .icon--back { transform: rotate(180deg); }
+.error-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; }
+.error-links a { display: inline-flex; align-items: center; gap: 6px; color: var(--primary); font-weight: 600; }
+.error-links a:hover { text-decoration: underline; }
+@media (max-width: 720px) {
+  .error-page { padding-block: 24px; min-height: 0; }
+  .error-card { padding: 28px 20px; }
+  .error-code { font-size: 72px; }
+  .error-card h1 { font-size: 24px; }
+  .error-actions .btn { width: 100%; }
+}
