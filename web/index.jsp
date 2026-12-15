@@ -1,4 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
+
 <!doctype html>
 <html lang="vi">
     <head>
@@ -13,178 +16,540 @@
         <%@ include file="includes/icons.jsp" %>
         <%@ include file="includes/header.jsp" %>
 
-        <main class="container main">
-            <section class="hero" aria-label="Banner">
-                <img class="hero__art" src="${pageContext.request.contextPath}/assets/hero.jpg" alt="C&#225;c m&#7851;u smartphone m&#7899;i">
-                <div class="hero__content">
-                    <span class="hero__tag">SIGMAWOLF EXCLUSIVE</span>
-                    <h1>Kh&#225;m ph&#225; th&#7871; h&#7879;<br><em>smartphone m&#7899;i</em></h1>
-                    <p>C&#244;ng ngh&#7879; hi&#7879;n &#273;&#7841;i. Tr&#7843;i nghi&#7879;m kh&#225;c bi&#7879;t.</p>
-                    <a class="btn btn--accent" href="#featured">Kh&#225;m ph&#225; ngay <svg class="icon"><use href="#i-arrow"/></svg></a>
-                </div>
-            </section>
+  <main class="container main">
+        <section class="hero" aria-label="Banner">
 
-            <section aria-labelledby="h-brand">
-                <div class="section-head">
-                    <h2 id="h-brand">Ch&#7885;n theo h&#227;ng</h2>
-                    <a class="link" href="#">Xem t&#7845;t c&#7843; <svg class="icon"><use href="#i-arrow"/></svg></a>
-                </div>
-                <div class="brands">
-                    <a class="brand" href="#"><strong aria-hidden="true">APPLE</strong><span>Apple</span></a>
-                    <a class="brand" href="#"><strong aria-hidden="true">SAMSUNG</strong><span>Samsung</span></a>
-                    <a class="brand" href="#"><strong aria-hidden="true">XIAOMI</strong><span>Xiaomi</span></a>
-                    <a class="brand" href="#"><strong aria-hidden="true">OPPO</strong><span>OPPO</span></a>
-                    <a class="brand" href="#"><strong aria-hidden="true">HUAWEI</strong><span>Huawei</span></a>
-                    <a class="brand" href="#"><strong aria-hidden="true">ASUS</strong><span>ASUS</span></a>
-                    <a class="brand" href="#"><strong aria-hidden="true">REALME</strong><span>realme</span></a>
-                    <a class="brand" href="#"><strong aria-hidden="true">HONOR</strong><span>HONOR</span></a>
-                </div>
-            </section>
+            <c:choose>
 
-            <section aria-labelledby="h-need">
-                <div class="section-head"><h2 id="h-need">Ch&#7885;n theo nhu c&#7847;u</h2></div>
-                <div class="needs">
-                    <a href="#" class="need">
-                        <img src="${pageContext.request.contextPath}/assets/need-gaming.jpg" alt="">
-                        <span class="need__body"><span><b>Gaming</b><small>Hi&#7879;u n&#259;ng cao</small></span><span class="need__go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
-                    </a>
-                    <a href="#" class="need">
-                        <img src="${pageContext.request.contextPath}/assets/need-battery.jpg" alt="">
-                        <span class="need__body"><span><b>Pin tr&#226;u</b><small>Th&#7901;i l&#432;&#7907;ng d&#224;i</small></span><span class="need__go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
-                    </a>
-                    <a href="#" class="need">
-                        <img src="${pageContext.request.contextPath}/assets/need-camera.jpg" alt="">
-                        <span class="need__body"><span><b>Ch&#7909;p &#7843;nh</b><small>Camera t&#7889;t</small></span><span class="need__go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
-                    </a>
-                    <a href="#" class="need">
-                        <img src="${pageContext.request.contextPath}/assets/need-popular.jpg" alt="">
-                        <span class="need__body"><span><b>Ph&#7893; th&#244;ng</b><small>Gi&#225; h&#7907;p l&#253;</small></span><span class="need__go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
-                    </a>
-                    <a href="#" class="need">
-                        <img src="${pageContext.request.contextPath}/assets/need-fold.jpg" alt="">
-                        <span class="need__body"><span><b>&#272;i&#7879;n tho&#7841;i g&#7853;p</b><small>Thi&#7871;t k&#7871; g&#7853;p</small></span><span class="need__go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
-                    </a>
-                </div>
-            </section>
+                <%-- Co banner trong database --%>
+                <c:when test="${not empty banners}">
 
-            <section id="featured" aria-labelledby="h-featured">
-                <div class="section-head">
-                    <h2 id="h-featured">&#272;i&#7879;n tho&#7841;i n&#7893;i b&#7853;t</h2>
-                    <div class="section-head__tools">
-                        <a class="link" href="#">Xem t&#7845;t c&#7843; <svg class="icon"><use href="#i-arrow"/></svg></a>
-                        <select name="sort" aria-label="S&#7855;p x&#7871;p">
-                            <option value="">S&#7855;p x&#7871;p: N&#7893;i b&#7853;t</option>
-                            <option value="price-asc">Gi&#225; t&#259;ng d&#7847;n</option>
-                            <option value="price-desc">Gi&#225; gi&#7843;m d&#7847;n</option>
-                            <option value="rating">&#272;&#225;nh gi&#225; cao</option>
-                        </select>
+                    <c:forEach var="banner"
+                        items="${banners}"
+                        varStatus="loop">
+
+                 <img class="hero__art hero-banner-slide ${loop.first ? 'is-active' : ''}"
+                      src="${pageContext.request.contextPath}/${banner.imageUrl}"
+                      alt="SigmaWolf Banner ${loop.index + 1}">
+
+                </c:forEach>
+
+                </c:when>
+
+                <%-- Khong co banner: hien banner mac dinh --%>
+                <c:otherwise>
+
+                    <img class="hero__art"
+                         src="${pageContext.request.contextPath}/assets/hero.jpg"
+                         alt="Các mẫu smartphone mới">
+
+                    <div class="hero__content">
+
+                        <span class="hero__tag">
+                            SIGMAWOLF EXCLUSIVE
+                        </span>
+
+                        <h1>
+                            Khám phá thế hệ<br>
+                            <em>smartphone mới</em>
+                        </h1>
+
+                        <p>
+                            Công nghệ hiện đại. Trải nghiệm khác biệt.
+                        </p>
+
+                        <a class="btn btn--accent" href="#featured">
+                            Khám phá ngay
+                        </a>
+
                     </div>
+
+                </c:otherwise>
+
+            </c:choose>
+
+        </section>
+
+
+    <!-- CHON THEO HANG -->
+    <section aria-labelledby="h-brand">
+
+        <div class="section-head">
+
+            <h2 id="h-brand">Chọn theo hãng</h2>
+
+            <a class="link"
+               href="${pageContext.request.contextPath}/products">
+                Xem tất cả
+                <svg class="icon">
+                    <use href="#i-arrow"/>
+                </svg>
+            </a>
+
+        </div>
+
+        <div class="brands">
+
+            <c:forEach var="brand" items="${brands}">
+
+                <a class="brand"
+                   href="${pageContext.request.contextPath}/products?brandId=${brand.brandId}">
+
+                    <!-- LOGO THUONG HIEU -->
+                    <c:choose>
+
+                        <c:when test="${not empty brand.logo}">
+
+                            <img class="brand__logo"
+                                 src="${pageContext.request.contextPath}/${brand.logo}"
+                                 alt="${brand.brandName}">
+
+                        </c:when>
+
+                        <c:otherwise>
+
+                            <span class="brand__fallback">
+                                <c:out value="${brand.brandName}"/>
+                            </span>
+
+                        </c:otherwise>
+
+                    </c:choose>
+
+                    <!-- TEN THUONG HIEU -->
+                    <span class="brand__name">
+                        <c:out value="${brand.brandName}"/>
+                    </span>
+
+                </a>
+
+            </c:forEach>
+
+            <c:if test="${empty brands}">
+                <div class="empty">
+                    Hiện chưa có thương hiệu nào.
+                </div>
+            </c:if>
+
+        </div>
+
+    </section>
+
+
+    <!-- CHON THEO NHU CAU -->
+    <section aria-labelledby="h-need">
+
+        <div class="section-head">
+            <h2 id="h-need">Chọn theo nhu cầu</h2>
+        </div>
+
+        <div class="needs">
+
+            <!-- GAMING -->
+            <a href="${pageContext.request.contextPath}/products?categoryId=1"
+               class="need">
+
+                <img src="${pageContext.request.contextPath}/assets/need-gaming.jpg"
+                     alt="Gaming">
+
+                <span class="need__body">
+                    <span>
+                        <b>Gaming</b>
+                        <small>Hiệu năng cao</small>
+                    </span>
+
+                    <span class="need__go">
+                        <svg class="icon">
+                            <use href="#i-arrow"/>
+                        </svg>
+                    </span>
+                </span>
+
+            </a>
+
+            <!-- PIN TRAU -->
+            <a href="${pageContext.request.contextPath}/products?categoryId=2"
+               class="need">
+
+                <img src="${pageContext.request.contextPath}/assets/need-battery.jpg"
+                     alt="Pin trâu">
+
+                <span class="need__body">
+                    <span>
+                        <b>Pin trâu</b>
+                        <small>Thời lượng dài</small>
+                    </span>
+
+                    <span class="need__go">
+                        <svg class="icon">
+                            <use href="#i-arrow"/>
+                        </svg>
+                    </span>
+                </span>
+
+            </a>
+
+            <!-- CHUP ANH -->
+            <a href="${pageContext.request.contextPath}/products?categoryId=3"
+               class="need">
+
+                <img src="${pageContext.request.contextPath}/assets/need-camera.jpg"
+                     alt="Chụp ảnh">
+
+                <span class="need__body">
+                    <span>
+                        <b>Chụp ảnh</b>
+                        <small>Camera tốt</small>
+                    </span>
+
+                    <span class="need__go">
+                        <svg class="icon">
+                            <use href="#i-arrow"/>
+                        </svg>
+                    </span>
+                </span>
+
+            </a>
+
+            <!-- PHO THONG -->
+            <a href="${pageContext.request.contextPath}/products?categoryId=4"
+               class="need">
+
+                <img src="${pageContext.request.contextPath}/assets/need-popular.jpg"
+                     alt="Phổ thông">
+
+                <span class="need__body">
+                    <span>
+                        <b>Phổ thông</b>
+                        <small>Giá hợp lý</small>
+                    </span>
+
+                    <span class="need__go">
+                        <svg class="icon">
+                            <use href="#i-arrow"/>
+                        </svg>
+                    </span>
+                </span>
+
+            </a>
+
+            <!-- DIEN THOAI GAP -->
+            <a href="${pageContext.request.contextPath}/products?categoryId=5"
+               class="need">
+
+                <img src="${pageContext.request.contextPath}/assets/need-fold.jpg"
+                     alt="Điện thoại gập">
+
+                <span class="need__body">
+                    <span>
+                        <b>Điện thoại gập</b>
+                        <small>Thiết kế gập</small>
+                    </span>
+
+                    <span class="need__go">
+                        <svg class="icon">
+                            <use href="#i-arrow"/>
+                        </svg>
+                    </span>
+                </span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <section id="featured" aria-labelledby="h-featured">
+
+        <div class="section-head">
+
+            <h2 id="h-featured">
+                Điện thoại nổi bật
+            </h2>
+
+            <a class="link" href="http://localhost:9999/SigmaWolfProject_Team2/products">
+                Xem tất cả
+                <svg class="icon">
+                    <use href="#i-arrow"/>
+                </svg>
+            </a>
+
+        </div>
+
+        <div class="products">
+
+            <c:forEach var="product" items="${featuredProducts}">
+
+                <article class="product">
+
+                    <!-- Nhan noi bat -->
+                    <c:if test="${product.featured}">
+                        <span class="product__tag tag--best">
+                            Nổi bật
+                        </span>
+                    </c:if>
+
+                    <!-- Anh san pham -->
+                    <c:choose>
+
+                        <c:when test="${not empty product.imageUrl}">
+
+                            <img
+                                src="${pageContext.request.contextPath}/${product.imageUrl}"
+                                alt="<c:out value='${product.productName}'/>"
+                            >
+
+                        </c:when>
+
+                        <c:otherwise>
+
+                            <div class="empty">
+                                Chưa có hình ảnh
+                            </div>
+
+                        </c:otherwise>
+
+                    </c:choose>
+
+                    <!-- Ten san pham -->
+                    <h3>
+                        <c:out value="${product.productName}"/>
+                        <c:out value="${product.storage}"/>
+                    </h3>
+
+                    <!-- Thong tin -->
+                    <div class="product__specs">
+
+                        <span>
+                            <c:out value="${product.brandName}"/>
+                        </span>
+
+                        <span>
+                            <c:out value="${product.categoryName}"/>
+                        </span>
+
+                    </div>
+
+                    <!-- Gia ban -->
+                    <div class="product__price">
+
+                        <b>
+                            <fmt:formatNumber
+                                value="${product.price}"
+                                pattern="#,##0"/>đ
+                        </b>
+
+                        <c:if test="${not empty product.originalPrice
+                                     and product.originalPrice > product.price}">
+
+                            <s>
+                                <fmt:formatNumber
+                                    value="${product.originalPrice}"
+                                    pattern="#,##0"/>đ
+                            </s>
+
+                        </c:if>
+
+                    </div>
+
+                    <!-- Ton kho -->
+                    <div class="product__rating">
+
+                        <c:choose>
+
+                            <c:when test="${product.stockQuantity > 0}">
+                                Còn hàng
+                            </c:when>
+
+                            <c:otherwise>
+                                Tạm hết hàng
+                            </c:otherwise>
+
+                        </c:choose>
+
+                    </div>
+
+                    <a href="${pageContext.request.contextPath}/products/detail?id=${product.productId}"
+                       class="btn btn--primary">
+                        Xem chi tiết
+                    </a>
+
+                </article>
+
+            </c:forEach>
+
+            <c:if test="${empty featuredProducts}">
+
+                <div class="empty">
+                    Hiện chưa có sản phẩm nổi bật.
                 </div>
 
-                <div class="products">
-                    <article class="product">
-                        <span class="product__tag tag--best">B&#225;n ch&#7841;y</span>
-                        <button type="button" class="product__like" aria-label="Y&#234;u th&#237;ch iPhone 16 128GB" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg></button>
-                        <img src="${pageContext.request.contextPath}/assets/p-iphone16.jpg" alt="iPhone 16 128GB">
-                        <h3>iPhone 16 128GB</h3>
-                        <div class="product__specs"><span>6.1"</span><span>8GB</span><span>128GB</span></div>
-                        <div class="product__price"><b>21.990.000&#273;</b><s>24.990.000&#273;</s></div>
-                        <div class="product__rating"><b>&#9733; 4.8</b> (12.5k &#273;&#225;nh gi&#225;)</div>
-                        <a href="#" class="btn btn--primary">Xem chi ti&#7871;t</a>
-                    </article>
-                    <article class="product">
-                        <span class="product__tag tag--sale">Gi&#7843;m gi&#225;</span>
-                        <button type="button" class="product__like" aria-label="Y&#234;u th&#237;ch Samsung Galaxy S25" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg></button>
-                        <img src="${pageContext.request.contextPath}/assets/p-s25.jpg" alt="Samsung Galaxy S25">
-                        <h3>Samsung Galaxy S25</h3>
-                        <div class="product__specs"><span>6.2"</span><span>12GB</span><span>256GB</span></div>
-                        <div class="product__price"><b>18.990.000&#273;</b><s>21.990.000&#273;</s></div>
-                        <div class="product__rating"><b>&#9733; 4.8</b> (8.7k &#273;&#225;nh gi&#225;)</div>
-                        <a href="#" class="btn btn--primary">Xem chi ti&#7871;t</a>
-                    </article>
-                    <article class="product">
-                        <span class="product__tag tag--new">M&#7899;i</span>
-                        <button type="button" class="product__like" aria-label="Y&#234;u th&#237;ch Xiaomi 15" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg></button>
-                        <img src="${pageContext.request.contextPath}/assets/p-xiaomi15.jpg" alt="Xiaomi 15">
-                        <h3>Xiaomi 15</h3>
-                        <div class="product__specs"><span>6.36"</span><span>12GB</span><span>256GB</span></div>
-                        <div class="product__price"><b>16.990.000&#273;</b></div>
-                        <div class="product__rating"><b>&#9733; 4.7</b> (6.2k &#273;&#225;nh gi&#225;)</div>
-                        <a href="#" class="btn btn--primary">Xem chi ti&#7871;t</a>
-                    </article>
-                    <article class="product">
-                        <span class="product__tag tag--hot">Hot</span>
-                        <button type="button" class="product__like" aria-label="Y&#234;u th&#237;ch OPPO Reno13 F" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg></button>
-                        <img src="${pageContext.request.contextPath}/assets/p-reno13f.jpg" alt="OPPO Reno13 F">
-                        <h3>OPPO Reno13 F</h3>
-                        <div class="product__specs"><span>6.67"</span><span>8GB</span><span>256GB</span></div>
-                        <div class="product__price"><b>12.990.000&#273;</b></div>
-                        <div class="product__rating"><b>&#9733; 4.7</b> (4.1k &#273;&#225;nh gi&#225;)</div>
-                        <a href="#" class="btn btn--primary">Xem chi ti&#7871;t</a>
-                    </article>
-                    <article class="product">
-                        <button type="button" class="product__like" aria-label="Y&#234;u th&#237;ch vivo V40 5G" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg></button>
-                        <img src="${pageContext.request.contextPath}/assets/p-v40.jpg" alt="vivo V40 5G">
-                        <h3>vivo V40 5G</h3>
-                        <div class="product__specs"><span>6.78"</span><span>12GB</span><span>256GB</span></div>
-                        <div class="product__price"><b>14.990.000&#273;</b></div>
-                        <div class="product__rating"><b>&#9733; 4.6</b> (3.8k &#273;&#225;nh gi&#225;)</div>
-                        <a href="#" class="btn btn--primary">Xem chi ti&#7871;t</a>
-                    </article>
-                    <article class="product">
-                        <span class="product__tag tag--best">B&#225;n ch&#7841;y</span>
-                        <button type="button" class="product__like" aria-label="Y&#234;u th&#237;ch iPhone 16 128GB" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg></button>
-                        <img src="${pageContext.request.contextPath}/assets/p-iphone16.jpg" alt="iPhone 16 128GB">
-                        <h3>iPhone 16 128GB</h3>
-                        <div class="product__specs"><span>6.1"</span><span>8GB</span><span>128GB</span></div>
-                        <div class="product__price"><b>21.990.000&#273;</b><s>24.990.000&#273;</s></div>
-                        <div class="product__rating"><b>&#9733; 4.8</b> (12.5k &#273;&#225;nh gi&#225;)</div>
-                        <a href="#" class="btn btn--primary">Xem chi ti&#7871;t</a>
-                    </article>
-                    <article class="product">
-                        <span class="product__tag tag--sale">Gi&#7843;m gi&#225;</span>
-                        <button type="button" class="product__like" aria-label="Y&#234;u th&#237;ch Samsung Galaxy S25" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg></button>
-                        <img src="${pageContext.request.contextPath}/assets/p-s25.jpg" alt="Samsung Galaxy S25">
-                        <h3>Samsung Galaxy S25</h3>
-                        <div class="product__specs"><span>6.2"</span><span>12GB</span><span>256GB</span></div>
-                        <div class="product__price"><b>18.990.000&#273;</b><s>21.990.000&#273;</s></div>
-                        <div class="product__rating"><b>&#9733; 4.8</b> (8.7k &#273;&#225;nh gi&#225;)</div>
-                        <a href="#" class="btn btn--primary">Xem chi ti&#7871;t</a>
-                    </article>
-                    <article class="product">
-                        <span class="product__tag tag--new">M&#7899;i</span>
-                        <button type="button" class="product__like" aria-label="Y&#234;u th&#237;ch Xiaomi 15" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg></button>
-                        <img src="${pageContext.request.contextPath}/assets/p-xiaomi15.jpg" alt="Xiaomi 15">
-                        <h3>Xiaomi 15</h3>
-                        <div class="product__specs"><span>6.36"</span><span>12GB</span><span>256GB</span></div>
-                        <div class="product__price"><b>16.990.000&#273;</b></div>
-                        <div class="product__rating"><b>&#9733; 4.7</b> (6.2k &#273;&#225;nh gi&#225;)</div>
-                        <a href="#" class="btn btn--primary">Xem chi ti&#7871;t</a>
-                    </article>
-                    <article class="product">
-                        <span class="product__tag tag--hot">Hot</span>
-                        <button type="button" class="product__like" aria-label="Y&#234;u th&#237;ch OPPO Reno13 F" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg></button>
-                        <img src="${pageContext.request.contextPath}/assets/p-reno13f.jpg" alt="OPPO Reno13 F">
-                        <h3>OPPO Reno13 F</h3>
-                        <div class="product__specs"><span>6.67"</span><span>8GB</span><span>256GB</span></div>
-                        <div class="product__price"><b>12.990.000&#273;</b></div>
-                        <div class="product__rating"><b>&#9733; 4.7</b> (4.1k &#273;&#225;nh gi&#225;)</div>
-                        <a href="#" class="btn btn--primary">Xem chi ti&#7871;t</a>
-                    </article>
-                    <article class="product">
-                        <button type="button" class="product__like" aria-label="Y&#234;u th&#237;ch vivo V40 5G" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg></button>
-                        <img src="${pageContext.request.contextPath}/assets/p-v40.jpg" alt="vivo V40 5G">
-                        <h3>vivo V40 5G</h3>
-                        <div class="product__specs"><span>6.78"</span><span>12GB</span><span>256GB</span></div>
-                        <div class="product__price"><b>14.990.000&#273;</b></div>
-                        <div class="product__rating"><b>&#9733; 4.6</b> (3.8k &#273;&#225;nh gi&#225;)</div>
-                        <a href="#" class="btn btn--primary">Xem chi ti&#7871;t</a>
-                    </article>
-                </div>
-            </section>
-        </main>
+            </c:if>
 
-        <%@ include file="includes/footer.jsp" %>
-        <script src="${pageContext.request.contextPath}/js/main.js"></script>
-    </body>
+        </div>
+
+    </section>
+          
+          
+          
+        <section id="newest" aria-labelledby="h-newest">
+
+            <div class="section-head">
+
+                <h2 id="h-newest">
+                    Điện thoại mới nhất
+                </h2>
+                
+                <a class="link" href="http://localhost:9999/SigmaWolfProject_Team2/products?sort=newest">
+                Xem tất cả
+                <svg class="icon">
+                    <use href="#i-arrow"/>
+                </svg>
+            </a>
+
+            </div>
+
+            <div class="products">
+
+                <c:forEach var="product" items="${newestProducts}">
+
+                    <article class="product">
+
+                        <span class="product__tag tag--new">
+                            Mới
+                        </span>
+
+                        <c:choose>
+
+                            <c:when test="${not empty product.imageUrl}">
+
+                                <img
+                                    src="${pageContext.request.contextPath}/${product.imageUrl}"
+                                    alt="<c:out value='${product.productName}'/>"
+                                >
+
+                            </c:when>
+
+                            <c:otherwise>
+
+                                <div class="empty">
+                                    Chưa có hình ảnh
+                                </div>
+
+                            </c:otherwise>
+
+                        </c:choose>
+
+                        <h3>
+                            <c:out value="${product.productName}"/>
+                            <c:out value="${product.storage}"/>
+                        </h3>
+
+                        <div class="product__specs">
+
+                            <span>
+                                <c:out value="${product.brandName}"/>
+                            </span>
+
+                            <span>
+                                <c:out value="${product.categoryName}"/>
+                            </span>
+
+                        </div>
+
+                        <div class="product__price">
+
+                            <b>
+                                <fmt:formatNumber
+                                    value="${product.price}"
+                                    pattern="#,##0"/>đ
+                            </b>
+
+                            <c:if test="${not empty product.originalPrice
+                                         and product.originalPrice > product.price}">
+
+                                <s>
+                                    <fmt:formatNumber
+                                        value="${product.originalPrice}"
+                                        pattern="#,##0"/>đ
+                                </s>
+
+                            </c:if>
+
+                        </div>
+
+                        <div class="product__rating">
+                            <c:choose>
+                                <c:when test="${product.stockQuantity > 0}">
+                                    Còn hàng
+                                </c:when>
+                                <c:otherwise>
+                                    Tạm hết hàng
+                                </c:otherwise>
+                            </c:choose>
+                        </div>
+
+                        <a href="/products/detail?id=${product.productId}"
+                           class="btn btn--primary">
+                            Xem chi tiết
+                        </a>
+
+                    </article>
+
+                </c:forEach>
+
+                <c:if test="${empty newestProducts}">
+
+                    <div class="empty">
+                        Hiện chưa có sản phẩm mới.
+                    </div>
+
+                </c:if>
+
+            </div>
+
+        </section>
+
+  </main>
+
+  <%@ include file="includes/footer.jsp" %>
+  <script src="${pageContext.request.contextPath}/js/main.js"></script>
+  
+  
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const banners = document.querySelectorAll(
+        ".hero-banner-slide"
+    );
+
+    if (banners.length <= 1) {
+        return;
+    }
+
+    let currentIndex = 0;
+
+    const intervalTime = 5000;
+
+    function showNextBanner() {
+
+        // An banner hien tai
+        banners[currentIndex].classList.remove("is-active");
+
+        // Chuyen sang banner tiep theo
+        currentIndex = (currentIndex + 1) % banners.length;
+
+        // Hien banner moi
+        banners[currentIndex].classList.add("is-active");
+    }
+
+    setInterval(showNextBanner, intervalTime);
+
+});
+</script>
+
+
+</body>
 </html>
