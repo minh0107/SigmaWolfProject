@@ -4,14 +4,88 @@
         <servlet-name>HomeController</servlet-name>
         <servlet-class>controller.HomeController</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>BrandController</servlet-name>
+        <servlet-class>controller.BrandController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>CategoryController</servlet-name>
+        <servlet-class>controller.CategoryController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>ProductController</servlet-name>
+        <servlet-class>controller.ProductController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>ProductVariantController</servlet-name>
+        <servlet-class>controller.ProductVariantController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>ProductImageController</servlet-name>
+        <servlet-class>controller.ProductImageController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>BannerController</servlet-name>
+        <servlet-class>controller.BannerController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>ProductListController</servlet-name>
+        <servlet-class>controller.ProductListController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>ProductDetailController</servlet-name>
+        <servlet-class>controller.ProductDetailController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>BuyNowController</servlet-name>
+        <servlet-class>controller.BuyNowController</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>HomeController</servlet-name>
         <url-pattern>/home</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>BrandController</servlet-name>
+        <url-pattern>/admin/brands</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>CategoryController</servlet-name>
+        <url-pattern>/admin/categories</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ProductController</servlet-name>
+        <url-pattern>/admin/products</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ProductVariantController</servlet-name>
+        <url-pattern>/admin/product-variants</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ProductImageController</servlet-name>
+        <url-pattern>/admin/product-images</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>BannerController</servlet-name>
+        <url-pattern>/admin/banners</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ProductListController</servlet-name>
+        <url-pattern>/products</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ProductDetailController</servlet-name>
+        <url-pattern>/products/detail</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>BuyNowController</servlet-name>
+        <url-pattern>/buy-now/*</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>
             30
         </session-timeout>
     </session-config>
-   
+    <welcome-file-list>
+        <welcome-file>home</welcome-file>
+    </welcome-file-list>
 </web-app>

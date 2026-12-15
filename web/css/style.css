@@ -1,3 +1,5 @@
+
+
 /* ===== Design tokens ===== */
 :root {
   --primary: #087FBD;
@@ -86,7 +88,7 @@ button { cursor: pointer; border: 0; background: none; }
 
 /* ===== Hero ===== */
 .hero { position: relative; overflow: hidden; height: 208px; border-radius: var(--radius-card); background: #04193f; color: #fff; }
-.hero__art { position: absolute; right: 0; top: 0; height: 100%; width: 66%; object-fit: cover; object-position: right center;
+.hero__art { position: absolute; inset: 0; right: 0; top: 0; height: 100%; width: 100%; object-fit: cover; object-position: right center;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
 .hero__content { position: relative; padding: 18px 54px; }
 .hero__tag { display: inline-block; padding: 2px 12px; border-radius: var(--radius-btn); background: var(--primary); font-size: var(--fs-caption); font-weight: 700; }
@@ -184,4 +186,319 @@ select { height: 36px; padding: 0 10px; border: 1px solid var(--border); border-
   .section-head { flex-wrap: wrap; }
   .footer__grid { grid-template-columns: 1fr; }
 }
+.hero__art.hero-banner-slide {
+    -webkit-mask-image: none;
+    mask-image: none;
+
+    object-fit: cover;
+    object-position: center center;
+}
+
+/* ===== Dynamic Banner SigmaWolf ===== */
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1225 / 375;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #f1f2f5;
+}
+
+/* Anh banner tu database */
+.hero__art.hero-banner-slide {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    -webkit-mask-image: none;
+    mask-image: none;
+
+    opacity: 0;
+    z-index: 0;
+
+    transition: opacity 900ms ease-in-out;
+}
+
+/* Banner dang duoc hien thi */
+.hero__art.hero-banner-slide.is-active {
+    opacity: 1;
+    z-index: 1;
+}
+
+/* Ho tro giam chuyen dong */
+@media (prefers-reduced-motion: reduce) {
+    .hero__art.hero-banner-slide {
+        transition: none;
+    }
+}
+
+/* Responsive mobile */
+@media (max-width: 720px) {
+    .hero {
+        height: auto;
+        aspect-ratio: 1225 / 375;
+    }
+
+    .hero__art.hero-banner-slide {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+}
+
+
+/* ===== PRODUCT PAGINATION ===== */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 30px 0;
+}
+
+.pagination a,
+.pagination span {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #dce4ed;
+    border-radius: 7px;
+
+    background: white;
+    color: #173353;
+    text-decoration: none;
+
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.pagination a:hover {
+    background: #0878bf;
+    color: white;
+    border-color: #0878bf;
+}
+
+.pagination .current {
+    background: #0878bf;
+    color: white;
+    border-color: #0878bf;
+}
+
+
+.purchase-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.purchase-actions form {
+    width: 100%;
+    margin: 0;
+}
+
+.purchase-actions button {
+    width: 100%;
+    min-height: 46px;
+}
+
+@media(max-width: 500px) {
+    .purchase-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =================================
+   SIGMAWOLF - BRAND LOGO SECTION
+================================= */
+
+.brands {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.brand {
+    min-height: 112px;
+    padding: 14px 10px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+
+    background: #ffffff;
+    border: 1px solid #e1e7ee;
+    border-radius: 12px;
+
+    text-decoration: none;
+    color: #173353;
+
+    transition: all 0.25s ease;
+}
+
+.brand:hover {
+    border-color: #0878bf;
+    box-shadow: 0 5px 16px rgba(23, 51, 83, 0.09);
+    transform: translateY(-3px);
+}
+
+.brand__logo {
+    width: 90px;
+    height: 48px;
+    object-fit: contain;
+    display: block;
+}
+
+.brand__name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #173353;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.brand__fallback {
+    font-size: 19px;
+    font-weight: 800;
+    color: #173353;
+}
+
+@media(max-width: 768px) {
+    .brands {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .brand {
+        min-height: 95px;
+    }
+
+    .brand__logo {
+        width: 75px;
+        height: 38px;
+    }
+}
+
+@media(max-width: 480px) {
+    .brands {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.nav .has-sub {
+    position: relative;
+}
+
+.nav .sub {
+    min-width: 230px;
+    padding: 8px 0;
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(23, 51, 83, 0.12);
+    z-index: 1000;
+}
+
+.nav .sub li {
+    list-style: none;
+}
+
+.nav .sub li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 18px;
+    color: #173353;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav .sub li a:hover {
+    background: #edf7fd;
+    color: #0878bf;
+}
+
+/* Xem tat ca */
+.nav .sub .sub__all {
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px solid #e5eaf0;
+}
+
+.nav .sub .sub__all a {
+    color: #0878bf;
+    font-weight: 700;
+}
+
+.nav .sub .sub__all a span {
+    font-size: 18px;
+}
+
+
+/* ===== SPECIFICATION SHOW MORE ===== */
+
+.specification-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.btn-spec-more {
+    min-width: 220px;
+    padding: 12px 24px;
+
+    background: #ffffff;
+    color: #0878bf;
+
+    border: 1px solid #0878bf;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-spec-more:hover {
+    background: #0878bf;
+    color: #ffffff;
+}
+
+.btn-spec-more span {
+    margin-left: 8px;
+    font-size: 17px;
+}
+
+/* Dong tinh nang */
+.specification-feature td {
+    color: #465568;
+    padding-left: 24px;
+}
+
+.specification-feature td::before {
+    content: "•";
+    color: #0878bf;
+    margin-right: 9px;
+    font-size: 18px;
+}
+
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
