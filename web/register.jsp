@@ -102,7 +102,7 @@
             <!-- CỘT TRÁI: GIỮ NGUYÊN PHẦN GIỚI THIỆU TỪ LOGIN -->
             <section class="intro">
                 <div class="brand">
-                    <img src="${pageContext.request.contextPath}/images/logo.png" alt="SigmaWolf">
+                    <img src="${pageContext.request.contextPath}/assets/logo.png" alt="SigmaWolf">
                     <span>SigmaWolf</span>
                 </div>
                 <p class="brand-sub">SMARTPHONE STORE</p>
