@@ -4,7 +4,7 @@
     Author     : Vu Duc Hai
 --%>
 
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
@@ -73,8 +73,8 @@
         <!-- CỘT PHẢI: FORM ĐĂNG NHẬP -->
         <section class="card">
             <nav class="tabs">
-                <a href="#" class="tab active" aria-current="page">Đăng nhập</a>
-                <a href="#" class="tab">Đăng ký</a>
+                <a href="${pageContext.request.contextPath}/login" class="tab active" aria-current="page">Đăng nhập</a>
+                <a href="${pageContext.request.contextPath}/register" class="tab">Đăng ký</a>
             </nav>
 
             <h2>Đăng nhập vào SigmaWolf</h2>

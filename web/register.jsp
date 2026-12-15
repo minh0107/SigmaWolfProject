@@ -1,10 +1,11 @@
 <%--
     Document   : register
     Description: Trang đăng ký, dùng chung giao diện với login.jsp
-    Dữ liệu từ RegisterController: errors (Map lỗi theo trường), form (giá trị đã nhập). Đã escape HTML.
+    Dữ liệu từ RegisterController: errors (Map lỗi theo trường), form (giá trị đã nhập). Escape bằng c:out.
 --%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html lang="vi">
     <head>
@@ -94,6 +95,7 @@
             <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14.500 4.500L20 15M20 20v-5h-5"/></symbol>
             <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
             <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/></symbol>
+            <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
             <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
             <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></symbol>
         </svg>
@@ -143,20 +145,30 @@
                     <label for="fullName">Họ và Tên <em>*</em></label>
                     <div class="field">
                         <svg class="icon"><use href="#i-user"/></svg>
-                        <input type="text" id="fullName" name="fullName" value="${form.fullName}"
+                        <input type="text" id="fullName" name="fullName" value="<c:out value='${form.fullName}'/>"
                                placeholder="Nhập họ và tên" autocomplete="name"
                                maxlength="100" required autofocus>
                     </div>
-                    <div class="field-error" role="alert" ${empty errors.fullName ? 'hidden' : ''}>${errors.fullName}</div>
+                    <c:if test="${not empty errors.fullName}"><div class="field-error" role="alert"><c:out value="${errors.fullName}"/></div></c:if>
 
                     <label for="email">Email <em>*</em></label>
                     <div class="field">
                         <svg class="icon"><use href="#i-mail"/></svg>
-                        <input type="email" id="email" name="email" value="${form.email}"
+                        <input type="email" id="email" name="email" value="<c:out value='${form.email}'/>"
                                placeholder="example@email.com" autocomplete="email"
                                maxlength="255" required>
                     </div>
-                    <div class="field-error" role="alert" ${empty errors.email ? 'hidden' : ''}>${errors.email}</div>
+                    <c:if test="${not empty errors.email}"><div class="field-error" role="alert"><c:out value="${errors.email}"/></div></c:if>
+
+                    <label for="phone">Số điện thoại <em>*</em></label>
+                    <div class="field">
+                        <svg class="icon"><use href="#i-phone"/></svg>
+                        <input type="tel" id="phone" name="phone" value="<c:out value='${form.phone}'/>"
+                               placeholder="0901234567" autocomplete="tel" inputmode="tel"
+                               pattern="(\+84|0)[0-9]{9}" title="Ví dụ: 0901234567 hoặc +84901234567"
+                               maxlength="15" required>
+                    </div>
+                    <c:if test="${not empty errors.phone}"><div class="field-error" role="alert"><c:out value="${errors.phone}"/></div></c:if>
 
                     <label for="password">Mật khẩu <em>*</em></label>
                     <div class="field">
@@ -167,7 +179,7 @@
                         <svg class="icon eye" data-target="password" role="button" tabindex="0"
                              aria-label="Hiện/ẩn mật khẩu"><use href="#i-eye-off"/></svg>
                     </div>
-                    <div class="field-error" role="alert" ${empty errors.password ? 'hidden' : ''}>${errors.password}</div>
+                    <c:if test="${not empty errors.password}"><div class="field-error" role="alert"><c:out value="${errors.password}"/></div></c:if>
 
                     <label for="confirmPassword">Xác nhận mật khẩu <em>*</em></label>
                     <div class="field">
@@ -178,7 +190,7 @@
                         <svg class="icon eye" data-target="confirmPassword" role="button" tabindex="0"
                              aria-label="Hiện/ẩn xác nhận mật khẩu"><use href="#i-eye-off"/></svg>
                     </div>
-                    <div class="field-error" role="alert" ${empty errors.confirmPassword ? 'hidden' : ''}>${errors.confirmPassword}</div>
+                    <c:if test="${not empty errors.confirmPassword}"><div class="field-error" role="alert"><c:out value="${errors.confirmPassword}"/></div></c:if>
 
                     <button type="submit" class="btn-primary">Đăng ký</button>
                 </form>
